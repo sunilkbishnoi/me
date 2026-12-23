@@ -325,7 +325,6 @@ function ResumePage() {
         useCORS: true,
         windowWidth: 900,
       });
-      document.body.classList.remove("pdf-capturing");
       const imgData = canvas.toDataURL("image/jpeg", 0.95);
       const pdf = new jsPDF({ orientation: "p", unit: "pt", format: "a4" });
       const pageW = pdf.internal.pageSize.getWidth();
@@ -347,6 +346,7 @@ function ResumePage() {
       console.error("PDF export failed", e);
       window.print();
     } finally {
+      document.body.classList.remove("pdf-capturing");
       setExporting(false);
     }
   };
